@@ -34,7 +34,7 @@ django-resized==1.0.3
 django-reversion==6.3.0
 django-storages==1.14.6
 django-test-plus==2.6.2
-django-webtest==1.9.14
+django-webtest==1.9.15
 execnet==2.1.2
 executing==2.2.1
 factory_boy==3.3.3
