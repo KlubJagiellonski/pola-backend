@@ -104,7 +104,7 @@ s3transfer==0.19.3
 sentry-sdk==3.0.1
 six==1.17.0
 soupsieve==2.9.1
-sqlparse==0.5.5
+sqlparse==0.6.1
 stack-data==0.6.3
 tqdm==4.70.0
 traitlets==5.16.0
