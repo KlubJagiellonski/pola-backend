@@ -45,12 +45,14 @@ HEROKU_REGISTRY_URL="registry.heroku.com/${APP_NAME}"
 
 echo "Preparing images:"
 docker build prod-docker-image \
+  --platform linux/amd64 \
   --build-arg "BASE_IMAGE=${IMAGE_NAME}" \
   --file=prod-docker-image/Dockerfile.web \
   --provenance=false \
   --sbom=false \
   --tag "${HEROKU_REGISTRY_URL}/web"
 docker build prod-docker-image \
+  --platform linux/amd64 \
   --build-arg "BASE_IMAGE=${IMAGE_NAME}" \
   --file=prod-docker-image/Dockerfile.release \
   --provenance=false \
