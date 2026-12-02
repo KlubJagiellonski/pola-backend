@@ -44,8 +44,12 @@ fi
 HEROKU_REGISTRY_URL="registry.heroku.com/${APP_NAME}"
 
 echo "Preparing images:"
-docker tag "${IMAGE_NAME}" "${HEROKU_REGISTRY_URL}/web"
-# Heroku rejects the BuildKit attestation manifest list that ubuntu-latest now exports.
+docker build prod-docker-image \
+  --build-arg "BASE_IMAGE=${IMAGE_NAME}" \
+  --file=prod-docker-image/Dockerfile.web \
+  --provenance=false \
+  --sbom=false \
+  --tag "${HEROKU_REGISTRY_URL}/web"
 docker build prod-docker-image \
   --build-arg "BASE_IMAGE=${IMAGE_NAME}" \
   --file=prod-docker-image/Dockerfile.release \
