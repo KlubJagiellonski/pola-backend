@@ -43,7 +43,7 @@ python-slugify==9.2.0
 pytimeparse==1.1.8
 pytz==2026.6
 PyYAML==6.0.3
-RapidFuzz==3.14.6
+RapidFuzz==3.14.7
 referencing==0.37.0
 requests==2.34.2
 rpds-py==2026.6.3
