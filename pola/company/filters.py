@@ -35,14 +35,14 @@ class CompanyFilter(CrispyFilterMixin, django_filters.FilterSet):
 
     has_official_url = django_filters.TypedChoiceFilter(
         choices=(('', _("----")), (True, _("Tak")), (False, _("Nie"))),
-        coerce=strtobool,
+        coerce=_strtobool,
         label=_("Ma stronę WWW"),
         method='filter_has_official_url',
     )
 
     has_logotype = django_filters.TypedChoiceFilter(
         choices=(('', _("----")), (True, _("Tak")), (False, _("Nie"))),
-        coerce=strtobool,
+        coerce=_strtobool,
         label=_("Ma logo"),
         method='filter_has_logotype',
     )
