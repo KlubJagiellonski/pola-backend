@@ -46,7 +46,7 @@ idna==3.18
 iniconfig==2.3.0
 ipdb==0.13.13
 ipython==9.16.0
-ipython_pygments_lexers==1.1.1
+ipython_pygments_lexers==1.2.0
 isodate==0.6.1
 jedi==0.20.1
 jmespath==1.1.0
