@@ -1,2 +1,2 @@
-dbt-core==1.12.7
+dbt-core==1.12.8
 dbt-postgres==1.11.0
