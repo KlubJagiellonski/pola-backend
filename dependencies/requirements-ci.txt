@@ -12,6 +12,6 @@ parameterized==0.9.0
 pytest==9.1.1
 pytest-cov==7.1.0
 pytest-django==4.12.0
-pytest-xdist[psutil]==3.6.1
+pytest-xdist[psutil]==3.9.0
 pytz==2026.6
 vcrpy==7.0.0
