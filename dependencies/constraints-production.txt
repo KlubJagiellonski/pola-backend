@@ -9,6 +9,7 @@ chardet==7.4.3
 charset-normalizer==3.5.3
 click==8.4.2
 Collectfast==2.2.0
+croniter==8.0.0
 Django==6.1.4
 django-allauth==65.23.1
 django-anymail==15.3
