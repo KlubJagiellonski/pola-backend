@@ -347,7 +347,7 @@ def _pola_codes(cursor) -> tuple[dict[str, list[str]], int]:
     ignored = 0
     for (code,) in cursor.fetchall():
         key = barcode_key(code)
-        if key is None:
+        if key is None or not key.startswith('590'):
             ignored += 1
             continue
         grouped.setdefault(key, []).append(str(code))

@@ -51,12 +51,12 @@ def test_publish_keeps_pola_spellings_and_the_newer_duplicate(tmp_path: Path):
     )
 
     assert report.refusal is None
-    assert report.published_rows == 2
-    assert report.stats.ignored_codes == 1
+    assert report.published_rows == 1
+    assert report.stats.ignored_codes == 3
     assert report.stats.duplicate_rows == 1
-    assert report.stats.matched_codes == 2
-    assert (tmp_path / 'missing.txt').read_text(encoding='utf-8').splitlines() == ['0000000000099']
-    assert _products() == [(EAN8, 'Small pack'), (POLISH, 'Say "hi"')]
+    assert report.stats.matched_codes == 1
+    assert (tmp_path / 'missing.txt').read_text(encoding='utf-8').splitlines() == []
+    assert _products() == [(POLISH, 'Say "hi"')]
     assert _schema_names() == ['openfoodfacts', 'openfoodfacts_import']
     assert _runs() == [('success', None)]
 
