@@ -118,6 +118,7 @@ jobs:
              pola_searchquery,
              pola_stats,
              product_product,
+             product_product_replacements,
              report_attachment,
              report_report,
              users_user

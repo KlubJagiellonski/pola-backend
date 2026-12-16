@@ -5,7 +5,7 @@ x-pola-backend-common:
     context: .
     dockerfile: scripts/ci-docker-image/Dockerfile
     args:
-      - DJANGO_VERSION=${DJANGO_VERSION-5.2.15}
+      - DJANGO_VERSION=${DJANGO_VERSION-6.1.4}
       - PYTHON_VERSION=${PYTHON_VERSION-3.13.14}
   image: pola-backend_web:latest
   environment:
@@ -125,7 +125,7 @@ services:
         mc anonymous set public local/pola-app-public || true;
 
   postgres:
-    image: postgres:18.0
+    image: postgres:18.6
     restart: always
     environment:
       POSTGRES_USER: pola_app
