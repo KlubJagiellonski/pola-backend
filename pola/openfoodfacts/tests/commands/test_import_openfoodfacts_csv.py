@@ -276,16 +276,13 @@ def _runs() -> list[tuple[str, str | None]]:
 
 
 def _schema_names() -> list[str]:
-    rows = _fetch(
-        "SELECT nspname FROM pg_namespace WHERE nspname LIKE 'openfoodfacts%' ORDER BY nspname"
-    )
+    rows = _fetch("SELECT nspname FROM pg_namespace WHERE nspname LIKE 'openfoodfacts%' ORDER BY nspname")
     return [name for (name,) in rows]
 
 
 def _insert_live(rows: list[tuple[str, str]]) -> None:
     _execute(
-        'INSERT INTO openfoodfacts.product (code, product_name) VALUES '
-        + ', '.join(['(%s, %s)'] * len(rows)),
+        'INSERT INTO openfoodfacts.product (code, product_name) VALUES ' + ', '.join(['(%s, %s)'] * len(rows)),
         [value for row in rows for value in row],
     )
 

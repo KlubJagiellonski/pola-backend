@@ -9,13 +9,9 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.RunSQL(
-            sql=(
-                'CREATE SCHEMA IF NOT EXISTS openfoodfacts;\n'
-                'CREATE SCHEMA IF NOT EXISTS openfoodfacts_import;'
-            ),
+            sql=('CREATE SCHEMA IF NOT EXISTS openfoodfacts;\n' 'CREATE SCHEMA IF NOT EXISTS openfoodfacts_import;'),
             reverse_sql=(
-                'DROP SCHEMA IF EXISTS openfoodfacts CASCADE;\n'
-                'DROP SCHEMA IF EXISTS openfoodfacts_import CASCADE;'
+                'DROP SCHEMA IF EXISTS openfoodfacts CASCADE;\n' 'DROP SCHEMA IF EXISTS openfoodfacts_import CASCADE;'
             ),
         ),
         migrations.CreateModel(

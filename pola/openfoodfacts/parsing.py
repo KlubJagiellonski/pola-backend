@@ -63,9 +63,7 @@ CSV_HEADERS = {
 
 # The food CSV publishes allergens as text and does not include ecoscore_grade.
 OPTIONAL_CSV_COLUMNS = {'ecoscore_grade'}
-REQUIRED_CSV_HEADERS = tuple(
-    header for column, header in CSV_HEADERS.items() if column not in OPTIONAL_CSV_COLUMNS
-)
+REQUIRED_CSV_HEADERS = tuple(header for column, header in CSV_HEADERS.items() if column not in OPTIONAL_CSV_COLUMNS)
 
 INTEGER_COLUMNS = {'nova_group', 'last_modified_t'}
 INTEGER_LIMITS = {'nova_group': 2147483647, 'last_modified_t': 9223372036854775807}

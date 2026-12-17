@@ -299,9 +299,7 @@ def _publish(
         raise
     except LockNotAvailable as exc:
         _record_failure(connection, csv_path, sha256, stats, str(exc))
-        raise CatalogError(
-            'Could not rename the schemas within 5 seconds. The live schema was left in place.'
-        ) from exc
+        raise CatalogError('Could not rename the schemas within 5 seconds. The live schema was left in place.') from exc
     except DatabaseError as exc:
         _record_failure(connection, csv_path, sha256, stats, str(exc))
         text = str(exc)
@@ -454,9 +452,7 @@ def format_report(report: ImportReport) -> str:
     return '\n'.join(lines)
 
 
-def _record_failure(
-    connection, csv_path: Path, sha256: str | None, stats: MatchStats | None, error: str
-) -> None:
+def _record_failure(connection, csv_path: Path, sha256: str | None, stats: MatchStats | None, error: str) -> None:
     try:
         with connection:
             with connection.cursor() as cursor:
