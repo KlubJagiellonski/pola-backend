@@ -5,7 +5,7 @@ services:
       context: .
       dockerfile: ./scripts/bi-docker-image/Dockerfile
       args:
-        - PYTHON_VERSION=${PYTHON_VERSION-3.15.3}
+        - PYTHON_VERSION=${PYTHON_VERSION-3.15}
     image: pola-bi:latest
     volumes:
       - ./pola-bi:/app

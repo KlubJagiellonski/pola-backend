@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.14.0
 # check=error=true;experimental=all
 
-ARG PYTHON_VERSION="3.15.3"
+ARG PYTHON_VERSION="3.15"
 FROM python:${PYTHON_VERSION}-slim-trixie
 
 RUN apt-get update \
