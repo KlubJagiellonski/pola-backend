@@ -24,12 +24,9 @@ jobs:
           - python_version: current
             django_version: current
             experimental: false
-          # Non-blocking: track upcoming Python/Django compatibility
-          - python_version: "3.14"
-            django_version: "6"
-            experimental: true
+          # Non-blocking: upcoming Python 3.15
           - python_version: "3.15"
-            django_version: "6"
+            django_version: current
             experimental: true
     env:
       PYTHON_VERSION: ${{ matrix.python_version }}
