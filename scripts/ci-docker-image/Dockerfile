@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.14.0
 # check=error=true;experimental=all
 
-ARG PYTHON_VERSION="3.13.14"
+ARG PYTHON_VERSION="3.15.3"
 FROM python:${PYTHON_VERSION}-slim-trixie
 
 SHELL ["/bin/bash", "-o", "pipefail", "-e", "-u", "-x", "-c"]

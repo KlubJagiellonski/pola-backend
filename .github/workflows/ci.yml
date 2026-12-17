@@ -24,12 +24,9 @@ jobs:
           - python_version: current
             django_version: current
             experimental: false
-          # Non-blocking: track upcoming Python/Django compatibility
-          - python_version: "3.14"
-            django_version: "6"
-            experimental: true
-          - python_version: "3.15"
-            django_version: "6"
+          # Non-blocking: 3.16 is pre-release; the Docker tag is 3.16-rc
+          - python_version: "3.16-rc"
+            django_version: current
             experimental: true
     env:
       PYTHON_VERSION: ${{ matrix.python_version }}
