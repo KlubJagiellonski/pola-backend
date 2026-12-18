@@ -26,6 +26,8 @@ Poczatkowo baza jest pusta, wiec konieczne jest przeprowadzenie migracji:
 
     docker compose run web migrate
 
+Migracja tworzy schematy ``openfoodfacts`` i ``openfoodfacts_import`` w tej samej bazie. Nie pobiera katalogu Open Food Facts.
+
 Zaimportuj dane GPC
 
 .. code-block:: bash
@@ -37,6 +39,26 @@ Zapełnij baze danych przykładowymi danymi:
 .. code-block:: bash
 
     docker compose run web populate_db
+
+Ta komenda dodaje 100 przykładowych produktów do ``openfoodfacts.product``.
+
+Open Food Facts na staging
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Kody kreskowe czytamy z prod (``pola-app``). Schemat ``openfoodfacts`` zapisujemy na staging (``pola-staging``).
+Najpierw migracje na staging. Potem pobierz CSV i wczytaj go lokalnie. ``heroku run`` użyłby kodu już wydanego na aplikacji.
+Połączenie z kodami jest tylko do odczytu. Zapis idzie wyłącznie pod ``--database-url``.
+
+.. code-block:: bash
+
+    export PROD_DATABASE_URL="$(heroku config:get DATABASE_URL --app pola-app)"
+    export STAGING_DATABASE_URL="$(heroku config:get DATABASE_URL --app pola-staging)"
+    python manage.py download_openfoodfacts_csv --dest /tmp/en.openfoodfacts.org.products.csv.gz
+    DATABASE_URL="$STAGING_DATABASE_URL" python manage.py migrate openfoodfacts
+    python manage.py import_openfoodfacts_csv --barcode-database-url-env PROD_DATABASE_URL --database-url-env STAGING_DATABASE_URL --csv /tmp/en.openfoodfacts.org.products.csv.gz --dry-run
+    python manage.py import_openfoodfacts_csv --barcode-database-url-env PROD_DATABASE_URL --database-url-env STAGING_DATABASE_URL --csv /tmp/en.openfoodfacts.org.products.csv.gz
+
+``--dry-run`` tylko porównuje kody. Po udanym wczytaniu schemat ``openfoodfacts_next`` dostaje nazwę ``openfoodfacts``.
 
 Warto również utworzyć konto administratora w systemie:
 
