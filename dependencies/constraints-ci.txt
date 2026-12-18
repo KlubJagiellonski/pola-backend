@@ -4,8 +4,8 @@ asttokens==3.0.2
 attrs==26.1.0
 babel==2.19.0
 beautifulsoup4==4.15.0
-boto3==1.44.23
-botocore==1.44.23
+boto3==1.45.0
+botocore==1.45.0
 certifi==2026.7.22
 chardet==7.4.3
 charset-normalizer==3.5.3
@@ -93,7 +93,7 @@ rfc3339-validator==0.1.4
 rlPyCairo==0.4.0
 rpds-py==2026.6.3
 rq==3.1.0
-s3transfer==0.19.3
+s3transfer==0.19.4
 sentry-sdk==3.1.0
 six==1.17.0
 soupsieve==4.1.5
