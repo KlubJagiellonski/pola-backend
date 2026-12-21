@@ -103,7 +103,7 @@ tqdm==4.70.2
 traitlets==5.16.0
 typing-inspection==0.4.5
 typing_extensions==4.16.0
-urllib3==2.7.0
+urllib3==2.8.1
 vcrpy==7.0.0
 waitress==3.0.2
 wcwidth==0.9.6
