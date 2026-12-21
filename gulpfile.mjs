@@ -6,7 +6,9 @@ import rename from 'gulp-rename';
 import concat from 'gulp-concat';
 import terser from 'gulp-terser';
 
-const sass = require('gulp-sass')(require('sass'));
+import gulpSass from 'gulp-sass';
+import * as dartSass from 'sass';
+const sass = gulpSass(dartSass);
 
 const path = {
     assets: './pola/assets',

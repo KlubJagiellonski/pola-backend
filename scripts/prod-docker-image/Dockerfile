@@ -9,7 +9,7 @@ ARG BASE_PYTHON_IMAGE="python:3.14-slim-trixie"
 
 ######################### NODE BUILD IMAGE ##########################
 # build-js builds the frontend assets
-FROM node:17.3.0-alpine3.12 AS build-js
+FROM node:26-alpine AS build-js
 
 WORKDIR /app/
 
@@ -17,7 +17,7 @@ COPY package.json package-lock.json ./
 RUN npm install --global gulp-cli \
     && npm install \
     && npm cache clean --force
-COPY gulpfile.esm.js ./
+COPY gulpfile.mjs ./
 COPY pola/assets pola/assets
 RUN npm run build
 
