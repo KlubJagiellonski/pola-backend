@@ -85,7 +85,7 @@ pytest-xdist==3.9.0
 python-dateutil==2.9.0.post0
 pytz==2026.6
 PyYAML==6.0.5
-redis==8.1.0
+redis==8.2.1
 referencing==0.36.2
 reportlab==4.3.1
 requests==2.34.2
