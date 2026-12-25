@@ -1,6 +1,6 @@
 Babel==2.19.0
-boto3==1.45.5
-botocore==1.45.5
+boto3==1.45.6
+botocore==1.45.6
 Collectfast==2.2.0
 django-allauth==65.23.2
 django-anymail==15.3
