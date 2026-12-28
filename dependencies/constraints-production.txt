@@ -53,7 +53,7 @@ python-dateutil==2.9.0.post0
 PyYAML==6.0.5
 redis==8.2.1
 referencing==0.36.2
-reportlab==4.3.1
+reportlab==5.2.0
 requests==2.34.2
 rfc3339-validator==0.1.4
 rlPyCairo==0.4.0
