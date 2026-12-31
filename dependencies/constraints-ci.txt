@@ -14,7 +14,7 @@ Collectfast==2.2.0
 coverage==7.18.1
 croniter==8.0.1
 decorator==5.3.1
-django-allauth==65.23.3
+django-allauth==65.23.4
 django-anymail==15.3
 django-autocomplete-light==3.12.1
 django-autoslug==1.9.9
