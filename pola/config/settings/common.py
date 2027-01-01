@@ -54,6 +54,7 @@ LOCAL_APPS = (
     'pola',
     'pola.gpc',
     'pola.product',
+    'pola.openfoodfacts',
     'pola.company',
     'pola.report',
     'pola.ai_pics',
