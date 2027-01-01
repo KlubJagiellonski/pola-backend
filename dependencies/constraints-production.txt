@@ -2,8 +2,8 @@ annotated-types==0.9.0
 asgiref==3.14.0
 attrs==26.1.0
 babel==2.19.0
-boto3==1.45.8
-botocore==1.45.8
+boto3==1.45.9
+botocore==1.45.9
 certifi==2026.7.22
 chardet==7.8.0
 charset-normalizer==3.5.3
